@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f8e8ee">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?ver=6">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Свадебная викторина</title>
+</head>
+<body>
+    <div class="app">
+        <div class="progress" aria-hidden="true">
+            <div class="progress__bar" id="progressBar"></div>
+        </div>
+
+        <!-- Блок 1: Приветствие -->
+        <section class="block block--active" id="block-1" data-step="1">
+            <div class="block__hero">
+                <span class="block__ornament">✦</span>
+                <h1 class="block__title">Добро пожаловать!</h1>
+                <p class="block__subtitle">На праздник любви и счастья</p>
+            </div>
+            <div class="block__content">
+                <p class="block__text">
+                    Дорогие гости! Мы рады видеть вас на нашей свадьбе.
+                    Пройдите небольшую интерактивную викторину — узнайте программу дня,
+                    поделитесь пожеланиями и оставьте тёплые слова в гостевой книге.
+                </p>
+                <p class="block__names">Александр &amp; Екатерина</p>
+                <p class="block__date">20 мая 2026</p>
+            </div>
+            <button type="button" class="btn btn--primary btn--next" data-next="2">Далее</button>
+        </section>
+
+        <!-- Блок 2: Выбор цвета одежды -->
+        <section class="block" id="block-2" data-step="2">
+            <div class="block__header">
+                <span class="block__step">Шаг 2 из 6</span>
+                <h2 class="block__title">Дресс-код</h2>
+                <p class="block__subtitle">Выберите оттенок для вашего образа</p>
+            </div>
+            <div class="block__content">
+                <p class="block__text block__text--small">
+                    Мы будем рады, если вы поддержите палитру нашего праздника.
+                    Нажмите на цвет, который вам ближе:
+                </p>
+                <div class="palette" id="colorPalette" role="group" aria-label="Палитра цветов">
+                    <button type="button" class="palette__item" data-color="Пудровый розовый" data-hex="#e8b4b8" style="--swatch: #e8b4b8" aria-label="Пудровый розовый"></button>
+                    <button type="button" class="palette__item" data-color="Шампань" data-hex="#f5e6d3" style="--swatch: #f5e6d3" aria-label="Шампань"></button>
+                    <button type="button" class="palette__item" data-color="Пыльная роза" data-hex="#d4a5a5" style="--swatch: #d4a5a5" aria-label="Пыльная роза"></button>
+                    <button type="button" class="palette__item" data-color="Шалфей" data-hex="#b8c9b0" style="--swatch: #b8c9b0" aria-label="Шалфей"></button>
+                    <button type="button" class="palette__item" data-color="Лаванда" data-hex="#c9b8d4" style="--swatch: #c9b8d4" aria-label="Лаванда"></button>
+                    <button type="button" class="palette__item" data-color="Кремовый" data-hex="#faf6f0" style="--swatch: #faf6f0" aria-label="Кремовый"></button>
+                    <button type="button" class="palette__item" data-color="Золотистый" data-hex="#d4af37" style="--swatch: #d4af37" aria-label="Золотистый"></button>
+                    <button type="button" class="palette__item" data-color="Бордо" data-hex="#8b3a3a" style="--swatch: #8b3a3a" aria-label="Бордо"></button>
+                </div>
+                <p class="color-result" id="colorResult" hidden>
+                    Вы выбрали цвет <strong id="colorResultName"></strong>
+                </p>
+            </div>
+            <button type="button" class="btn btn--primary btn--next" id="btnColorNext" data-next="3" disabled>Далее</button>
+        </section>
+
+        <!-- Блок 3: Программа мероприятия -->
+        <section class="block" id="block-3" data-step="3">
+            <div class="block__header">
+                <span class="block__step">Шаг 3 из 6</span>
+                <h2 class="block__title">Программа дня</h2>
+                <p class="block__subtitle">Расписание нашего праздника</p>
+            </div>
+            <div class="block__content">
+                <ul class="schedule">
+                    <li class="schedule__item">
+                        <time class="schedule__time">14:00</time>
+                        <div class="schedule__info">
+                            <span class="schedule__name">Сбор гостей</span>
+                            <span class="schedule__desc">Приветственные напитки и фуршет</span>
+                        </div>
+                    </li>
+                    <li class="schedule__item">
+                        <time class="schedule__time">15:00</time>
+                        <div class="schedule__info">
+                            <span class="schedule__name">Церемония</span>
+                            <span class="schedule__desc">Торжественная регистрация брака</span>
+                        </div>
+                    </li>
+                    <li class="schedule__item">
+                        <time class="schedule__time">16:30</time>
+                        <div class="schedule__info">
+                            <span class="schedule__name">Фотосессия</span>
+                            <span class="schedule__desc">Совместные кадры с гостями</span>
+                        </div>
+                    </li>
+                    <li class="schedule__item">
+                        <time class="schedule__time">18:00</time>
+                        <div class="schedule__info">
+                            <span class="schedule__name">Банкет</span>
+                            <span class="schedule__desc">Ужин, тосты и танцы</span>
+                        </div>
+                    </li>
+                    <li class="schedule__item">
+                        <time class="schedule__time">22:00</time>
+                        <div class="schedule__info">
+                            <span class="schedule__name">Финал вечера</span>
+                            <span class="schedule__desc">Салют и прощальные объятия</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <button type="button" class="btn btn--primary btn--next" data-next="4">Далее</button>
+        </section>
+
+        <!-- Блок 4: Подарки и пожелания -->
+        <section class="block" id="block-4" data-step="4">
+            <div class="block__header">
+                <span class="block__step">Шаг 4 из 6</span>
+                <h2 class="block__title">Подарки</h2>
+                <p class="block__subtitle">Ваше присутствие — лучший подарок</p>
+            </div>
+            <div class="block__content">
+                <p class="block__text">
+                    Мы будем счастливы любому знаку внимания. Если хотите порадовать нас подарком,
+                    нам близки конверты, цветы и что-то для нашего общего дома.
+                </p>
+                <div class="gift-card">
+                    <span class="gift-card__icon">🎁</span>
+                    <p>Конверт с пожеланием — всегда уместен и очень ценен для молодожёнов.</p>
+                </div>
+                <form class="wish-form" id="wishForm" novalidate>
+                    <p class="wish-form__label">Оставьте короткое пожелание (необязательно)</p>
+                    <input type="text" class="input" id="wishName" placeholder="Ваше имя" maxlength="50" autocomplete="name">
+                    <textarea class="input input--area" id="wishMessage" placeholder="Ваше пожелание..." maxlength="300" rows="3"></textarea>
+                </form>
+            </div>
+            <button type="button" class="btn btn--primary btn--next" data-next="5">Далее</button>
+        </section>
+
+        <!-- Блок 5: Гостевая книга -->
+        <section class="block" id="block-5" data-step="5">
+            <div class="block__header">
+                <span class="block__step">Шаг 5 из 6</span>
+                <h2 class="block__title">Гостевая книга</h2>
+                <p class="block__subtitle">Поздравления и тёплые слова</p>
+            </div>
+            <div class="block__content">
+                <form class="guestbook-form" id="guestbookForm">
+                    <input type="text" class="input" id="guestName" placeholder="Ваше имя" required maxlength="50" autocomplete="name">
+                    <textarea class="input input--area" id="guestMessage" placeholder="Ваше поздравление..." required maxlength="500" rows="4"></textarea>
+                    <button type="submit" class="btn btn--secondary">Отправить</button>
+                </form>
+                <div class="guestbook-messages" id="guestbookMessages">
+                    <p class="guestbook-messages__empty" id="guestbookEmpty">Пока нет сообщений — будьте первым!</p>
+                    <ul class="guestbook-list" id="guestbookList" hidden></ul>
+                </div>
+            </div>
+            <button type="button" class="btn btn--primary btn--finish" id="btnFinish" data-next="6">Завершить</button>
+        </section>
+
+        <!-- Блок 6: Финал -->
+        <section class="block" id="block-6" data-step="6">
+            <div class="block__hero block__hero--final">
+                <span class="block__ornament">♥</span>
+                <h2 class="block__title">Спасибо!</h2>
+                <p class="block__subtitle">За участие в нашей викторине</p>
+            </div>
+            <div class="block__content">
+                <p class="block__text block__text--center">
+                    Мы бесконечно благодарны за ваши тёплые слова и за то, что разделили с нами этот день.
+                    Желаем вам счастья, любви и только светлых моментов!
+                </p>
+                <p class="block__names">С любовью,<br>Александр &amp; Екатерина</p>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn--primary" id="btnRestart">Начать заново</button>
+                <button type="button" class="btn btn--outline" id="btnClose">Закрыть</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js?ver=4"></script>
+</body>
+</html>
